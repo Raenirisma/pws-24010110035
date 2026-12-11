@@ -7,52 +7,57 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+# Praktikum Web Service Laravel
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Identitas Mahasiswa
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Nama:** Raeni Rismayanti
+- **NIM:** 24010110035
+- **Mata Kuliah:** Praktikum Web Service
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Perhitungan Nomor Provinsi
 
-## Learning Laravel
+Dua digit terakhir NIM adalah **35**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Rumus perhitungan:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+(35 mod 38) + 1 = 36
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Berdasarkan hasil perhitungan tersebut, provinsi yang diperoleh adalah **Papua Tengah** dengan kode provinsi **PPT**.
 
-## Agentic Development
+## Daftar Endpoint API
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### A. API Kota (Cities)
 
-```bash
-composer require laravel/boost --dev
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/api/cities` | Menampilkan seluruh kota/kabupaten |
+| GET | `/api/provinces/{province}/cities` | Menampilkan kota berdasarkan provinsi |
+| GET | `/api/cities/{city}` | Menampilkan detail kota |
+| POST | `/api/cities` | Menambahkan kota |
+| PUT/PATCH | `/api/cities/{city}` | Memperbarui data kota |
+| DELETE | `/api/cities/{city}` | Menghapus kota |
 
-php artisan boost:install
-```
+### B. API Kecamatan (Districts)
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/api/districts` | Menampilkan seluruh kecamatan |
+| GET | `/api/cities/{city}/districts` | Menampilkan kecamatan berdasarkan kota |
+| GET | `/api/districts/{district}` | Menampilkan detail kecamatan |
+| POST | `/api/districts` | Menambahkan kecamatan |
+| PUT/PATCH | `/api/districts/{district}` | Memperbarui data kecamatan |
+| DELETE | `/api/districts/{district}` | Menghapus kecamatan |
 
-## Contributing
+## Cara Menjalankan Project
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. Clone repository.
+2. Jalankan `composer install`.
+3. Salin `.env.example` menjadi `.env`.
+4. Buat database baru.
+5. Sesuaikan konfigurasi database pada file `.env`.
+6. Jalankan `php artisan key:generate`.
+7. Jalankan `php artisan migrate --seed`.
+8. Jalankan `php artisan serve`.
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Project dapat diakses melalui `http://127.0.0.1:8000`.
